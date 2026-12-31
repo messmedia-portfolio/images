@@ -45,10 +45,10 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      - name: Trivy gate (fixable CRITICAL and HIGH must be gone)
+      - name: Trivy gate (fixable CRITICAL and HIGH vulnerabilities must be gone; secret scan off, Debian ships a public snakeoil key)
         run: |
           docker run --rm -v /tmp:/tmp ghcr.io/aquasecurity/trivy:latest image \
-            --input /tmp/image.tar --ignore-unfixed --severity CRITICAL,HIGH --exit-code 1 --format table
+            --input /tmp/image.tar --scanners vuln --ignore-unfixed --severity CRITICAL,HIGH --exit-code 1 --format table
 
       - name: Tags
         id: tags
